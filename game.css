@@ -66,11 +66,11 @@ h1{margin:0;position:absolute;left:50%;transform:translateX(-50%);width:min(35vm
 #maze *{pointer-events:none}
 #maze #player,#maze #player *{pointer-events:all;cursor:grab}
 #maze.dragging,#maze.dragging *{cursor:grabbing!important}
-#maze:not(.dragging) #bird{animation:bob 1.65s ease-in-out infinite;transform-origin:0 0}
-#maze.dragging #bird{transform:scale(.93)}
-#bird{transition:transform .13s}
-#maze.done #bird{animation:jump .52s ease-in-out infinite}
-#maze.hint #bird{animation:wiggle .38s ease-out}
+#maze:not(.dragging) #avatar{animation:bob 1.65s ease-in-out infinite;transform-origin:0 0}
+#maze.dragging #avatar{transform:scale(.93)}
+#avatar{transition:transform .13s}
+#maze.done #avatar{animation:jump .52s ease-in-out infinite}
+#maze.hint #avatar{animation:wiggle .38s ease-out}
 #scoreBox.lost{animation:loss .32s ease}
 #scoreBox.lost:before{content:attr(data-loss);position:absolute;right:105%;font-size:.64em;color:#dc3363;animation:fadeLoss .58s ease-out forwards;pointer-events:none}
 @keyframes fadeLoss{to{opacity:0;transform:translateY(-.95em)}}
@@ -239,3 +239,75 @@ dialog .bubble svg{height:24px;width:24px}
 }
 @media(max-width:440px){#scoreBox.lost:before{display:none}}
 @media(prefers-reduced-motion:reduce){#scoreBox.lost:before{display:none}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Animal chooser */
+#animals{position:relative;padding-left:calc(var(--btn)*.23)}
+#animals>svg:first-child{width:calc(var(--btn)*.72);height:calc(var(--btn)*.72)}
+#animals .swap{display:none}
+#zoo{
+ --columns:6;
+ width:min(94vw,660px);padding:24px 20px 25px;max-height:92vh;max-height:92dvh;
+ overflow:hidden;
+}
+#zoo[open]{display:flex;align-items:center;flex-direction:column;gap:14px}
+#zooTitle{margin:0;max-width:calc(100% - 60px);text-wrap:balance}
+#animalChoices{
+ display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:11px;
+ padding:5px 5px 10px;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;
+ touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b6a5ef transparent;
+}
+.pet{
+ position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;
+ justify-content:center;min-width:0;padding:7px 0;border-radius:19px;background:#f6f3ff;
+ font-size:.94rem;font-weight:750;line-height:1.12;letter-spacing:-.02em;
+ border:2px solid #dfd8f7;box-shadow:0 3px 0 #dfd8f7;touch-action:pan-y;
+ transition:transform .14s,background .14s,border-color .14s;
+}
+.pet svg{width:73%;height:auto;aspect-ratio:1;transition:transform .17s ease-out}
+.pet[aria-pressed=true]{background:#fff1ad;border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.pet[aria-pressed=true]::after{
+ content:'';position:absolute;right:-4px;top:-4px;width:20px;height:20px;
+ background:#8252dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;
+ border:2px solid var(--ink);border-radius:50%;
+}
+@media(hover:hover){
+ .pet:hover{border-color:#8758e1}
+ .pet:hover svg{transform:translateY(-3px) rotate(-6deg)}
+}
+.pet:active{transform:translateY(2px);box-shadow:none}
+#surprise{font-size:1.06rem;min-height:46px;gap:9px}
+.winner{width:74px;height:74px;margin:-12px auto 8px;animation:celebratePet .53s ease-in-out alternate infinite}
+@keyframes celebratePet{from{transform:rotate(-6deg)}to{transform:translateY(-5px) rotate(6deg)}}
+@media(max-aspect-ratio:13/10),(max-width:960px){
+ #levels{padding:0;width:var(--btn)}
+ #levels span{display:none}
+}
+@media(max-width:740px),(max-height:540px) and (orientation:landscape){
+ #animals,#levels{width:var(--btn);padding:0}
+ #animals span,#levels span{display:none}
+ #animals .swap{display:block;width:44%;height:44%;position:absolute;right:-9%;bottom:-7%}
+}
+@media(max-width:620px) and (orientation:portrait){
+ h1{left:50%;width:min(38vw,calc(100% - 4 * var(--btn) - 4vw - 14px))}
+}
+@media(max-width:595px){
+ #zoo{--columns:4;padding:20px 9px 21px}
+ #zoo[open]{gap:10px}
+ #zooTitle{font-size:clamp(1.36rem,6.6vw,1.9rem)}
+ #animalChoices{gap:9px 7px}
+ .pet{padding:6px 0;gap:3px;font-size:clamp(.78rem,3.6vw,1rem);border-radius:15px}
+ .pet svg{width:70%;max-width:62px}
+ .pet[aria-pressed=true]::after{width:16px;height:16px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #zoo{--columns:8;width:min(94vw,810px);padding:12px 10px 15px;max-height:95dvh}
+ #zoo[open]{gap:6px}
+ #zooTitle{font-size:1.45rem}
+ #animalChoices{gap:8px;align-content:start}
+ .pet{padding:4px 0;font-size:.8rem;border-radius:13px}
+ .pet svg{width:min(65%,12dvh)}
+ #surprise{min-height:36px;font-size:.96rem}
+ .winner{width:48px;height:48px;margin:0 auto 5px}
+}
+@media(max-width:370px),(max-height:540px) and (max-width:650px){.pet{font-size:.75rem;letter-spacing:-.04em}}
+@media(max-height:540px) and (max-width:650px) and (orientation:landscape){#zoo{--columns:6}}

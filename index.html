@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d6ccff">
 <title>ma-ze · 50 playful mazes</title>
-<meta name="description" content="Trace a colorful trail with a little chick through 50 mazes. Can you reach the flag without going back?">
+<meta name="description" content="Pick from 24 animals and trace a colorful trail through 50 mazes. Can you reach the flag without going back?">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffda36' stroke='%2325254b' stroke-width='3'/%3E%3Cpath d='M12 16v3m16-3v3' stroke='%2325254b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m14 23 6 6 6-6-6-3z' fill='%23ff8027' stroke='%2325254b' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="game.css?v=3">
+<link rel="stylesheet" href="game.css?v=4">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,7 +67,16 @@
 </div>
 <main id="game">
  <header>
-   <button id="levels" class="bubble"><svg><use href="#levelsIcon"/></svg><span>Levels</span></button>
+   <div class="settings">
+    <button id="levels" class="bubble" aria-label="Levels"><svg><use href="#levelsIcon"/></svg><span>Levels</span></button>
+    <button id="animals" class="bubble" aria-label="Choose an animal" aria-haspopup="dialog" aria-controls="zoo">
+     <svg aria-hidden="true"><use data-avatar href="#chick"/></svg><span>Animals</span>
+     <svg class="swap" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#8052de" stroke="#29264b" stroke-width="2"/>
+      <path d="M6 10Q8 4 16 8L18 10M18 6v4h-4m4 4q-2 6-10 2l-2-2m0 4v-4h4" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+     </svg>
+    </button>
+   </div>
    <h1 aria-label="ma-ze">
     <svg viewBox="-9 -4 356 108" role="img" aria-label="ma-ze" class="logo">
      <defs>
@@ -104,7 +113,7 @@
     <g id="entry"><g class="arrow"><path d="M-.34-.11H-.12V-.26Q-.12-.34-.05-.28L.23-.05Q.29 0 .23 .05L-.05 .28Q-.12 .34-.12 .26V.11H-.34Z" fill="#46e799" stroke="#252846" stroke-width=".062" stroke-linejoin="round"/></g></g>
     <g id="goal"><use href="#flag" width=".91" height=".91" x="-.455" y="-.455"/></g>
     <g id="exit"><path d="M-.34-.11H-.12V-.26Q-.12-.34-.05-.28L.23-.05Q.29 0 .23 .05L-.05 .28Q-.12 .34-.12 .26V.11H-.34Z" fill="#ff6989" stroke="#252846" stroke-width=".062" stroke-linejoin="round"/></g>
-    <g id="player"><g id="bird"><use href="#chick" width=".89" height=".89" x="-.445" y="-.445"/></g></g>
+    <g id="player"><g id="avatar"><use data-avatar href="#chick" width=".89" height=".89" x="-.445" y="-.445"/></g></g>
    </svg>
   </div>
  </section>
@@ -121,6 +130,20 @@
  </footer>
 </main>
 <div id="live" class="sr" aria-live="polite"></div>
+<dialog id="zoo" aria-labelledby="zooTitle">
+ <button class="close" aria-label="Close"><svg><use href="#closeIcon"/></svg></button>
+ <h2 id="zooTitle">Pick an animal</h2>
+ <div id="animalChoices"></div>
+ <button id="surprise" class="bubble yellow">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+   <g transform="rotate(-12 16 16)" fill="currentColor">
+    <rect x="4" y="4" width="24" height="24" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/>
+    <circle cx="10.5" cy="10.5" r="2.2"/><circle cx="21.5" cy="10.5" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="10.5" cy="21.5" r="2.2"/><circle cx="21.5" cy="21.5" r="2.2"/>
+   </g>
+  </svg>
+  <span>Surprise me!</span>
+ </button>
+</dialog>
 <dialog id="picker" aria-labelledby="pickTitle">
  <button class="close" aria-label="Close"><svg><use href="#closeIcon"/></svg></button>
  <h2 id="pickTitle">Pick a level</h2>
@@ -130,7 +153,7 @@
 <dialog id="instructions" aria-labelledby="howTitle">
  <button class="close" aria-label="Close"><svg><use href="#closeIcon"/></svg></button>
  <h2 id="howTitle">How to play</h2>
- <div class="how"><svg><use href="#chick"/></svg><div><b>Guide the chick to the flag.</b> <span class="stickTip">Push the joystick to move. Tap an arrow for one step or hold to keep going. </span>You can drag the chick, too. Lift your finger to pause.</div></div>
+ <div class="how"><svg><use data-avatar href="#chick"/></svg><div><b>Guide your animal to the flag.</b> <span class="stickTip">Push the joystick to move. Tap an arrow for one step or hold to keep going. </span>Or drag your animal and lift your finger to pause. Tap the animal at the top to switch anytime.</div></div>
  <div class="how"><svg><use href="#resetIcon"/></svg><div><b>Trace back to erase.</b> Each step back costs 10 points, down to 100. Reset starts a fresh try.</div></div>
  <div class="how"><svg><use href="#star"/></svg><div><b>Get all 1,000 points</b> by reaching the flag without going back. Take your time!</div></div>
  <p class="keyNote">You can also use the arrow keys.</p>
@@ -138,6 +161,7 @@
 </dialog>
 <dialog id="victory" aria-labelledby="winTitle">
  <div class="awards"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+ <svg class="winner" aria-hidden="true"><use data-avatar href="#chick"/></svg>
  <h2 id="winTitle">Perfect!</h2>
  <p id="result"></p>
  <div class="wonScore"></div>
@@ -147,6 +171,7 @@
 </dialog>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="engine.js"></script>
-<script src="game.js?v=3"></script>
+<script src="animals.js?v=1"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

@@ -12,6 +12,66 @@
   let maze,run,unit,portrait,drag=null,winTimeout,saveTimeout,audio,previousSound=0,canvasFrame;
   const board=document.querySelector('.board'),field=$('maze'), sound=$('sound');
   const stick=$('joystick'),knob=$('knob');
+  const zoo=$('zoo'),animalList=$('animalChoices');
+  const hebrew=/^(he|iw)(-|$)/i.test(navigator.language);
+  const petName=pet=>hebrew?pet.he:pet.name;
+  const currentPet=()=>Animals.find(pet=>pet.id===data.animal)||Animals[0];
+  function describePlayer(){
+    const name=currentPet().name.toLowerCase();
+    field.setAttribute('aria-label',maze.name+' maze, level '+(data.level+1)+'. Use the joystick, drag the '+name+' or use the arrow keys to reach the flag.');
+  }
+  function showAnimal(pet){
+    data.animal=pet.id;
+    document.querySelectorAll('[data-avatar]').forEach(icon=>icon.setAttribute('href','#'+pet.id));
+    for(const button of animalList.children){
+      button.setAttribute('aria-pressed',button.dataset.animal===pet.id);
+    }
+    const label=hebrew?'בחירת חיה, כרגע '+pet.he:'Choose an animal, currently '+pet.name;
+    $('animals').title=label;
+    $('animals').setAttribute('aria-label',label);
+  }
+  function chooseAnimal(pet){
+    showAnimal(pet);
+    describePlayer();
+    save();
+    zoo.close();
+    $('live').textContent=hebrew?'בחרת '+pet.he:pet.name+' selected.';
+    field.classList.remove('hint');
+    void field.getBoundingClientRect();
+    field.classList.add('hint');
+    wake();note(659);note(988,.09);
+  }
+  function prepareAnimals(){
+    if(hebrew){
+      zoo.lang='he';zoo.dir='rtl';
+      $('zooTitle').textContent='איזו חיה נבחר?';
+      zoo.querySelector('.close').setAttribute('aria-label','סגירה');
+      $('surprise').querySelector('span').textContent='הפתעה!';
+      $('animals').querySelector('span').textContent='חיות';
+    }
+    const defs=document.querySelector('svg.defs defs');
+    defs.insertAdjacentHTML('beforeend',Animals.map(pet=>pet.symbol||'').join(''));
+    for(const pet of Animals){
+      const button=document.createElement('button');
+      button.className='pet';
+      button.dataset.animal=pet.id;
+      button.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+pet.id+'"/></svg><span>'+petName(pet)+'</span>';
+      button.onclick=()=>chooseAnimal(pet);
+      animalList.append(button);
+    }
+    showAnimal(currentPet());
+    $('animals').onclick=()=>{
+      if(run.won)return;
+      dialog('zoo');
+      const selected=animalList.querySelector('[aria-pressed=true]');
+      selected.focus({preventScroll:true});
+      selected.scrollIntoView?.({block:'nearest'});
+    };
+    $('surprise').onclick=()=>{
+      const other=Animals.filter(pet=>pet.id!==data.animal);
+      chooseAnimal(other[Math.floor(Math.random()*other.length)]);
+    };
+  }
   let grip=null;
   const serialize=()=>{
     if(!run)return;
@@ -147,8 +207,8 @@
     $('walls').setAttribute('d',svgPath(maze.walls));
     $('goal').style.display='';
     field.classList.remove('done');
-    $('live').textContent='Level '+(index+1)+'. '+maze.name+'. Guide the chick to the flag.';
-    field.setAttribute('aria-label',maze.name+' maze, level '+(index+1)+'. Use the joystick, drag the chick or use the arrow keys to reach the flag.');
+    $('live').textContent='Level '+(index+1)+'. '+maze.name+'. Guide the '+currentPet().name.toLowerCase()+' to the flag.';
+    describePlayer();
     layout();render();save();
   }
   function change(previous,back){
@@ -201,7 +261,7 @@
     const onArrow=run.path.length===1&&!run.partial&&Math.abs(raw[0]-maze.cells[0].lt+.4)<.44&&Math.abs(raw[1]-.5)<.46;
     if(!onArrow&&Math.hypot(...delta)>reach){
       field.classList.remove('hint');void field.getBoundingClientRect();field.classList.add('hint');
-      $('live').textContent='Start dragging from the chick.';
+      $('live').textContent='Start dragging from the '+currentPet().name.toLowerCase()+'.';
       return;
     }
     wake();
@@ -307,7 +367,7 @@
   }
   $('help').onclick=()=>dialog('instructions');
   document.querySelectorAll('.close,.closeAction').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  for(const panel of [$('instructions'),$('picker')])panel.addEventListener('click',e=>{
+  for(const panel of [$('instructions'),$('picker'),zoo])panel.addEventListener('click',e=>{
     if(e.target!==panel)return;
     const r=panel.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
@@ -380,7 +440,7 @@
   $('replay').onclick=()=>{$('victory').close();start(data.level,true);};
   $('next').onclick=()=>{$('victory').close();wake();note(880);start((data.level+1)%50);};
   $('victory').addEventListener('cancel',e=>{e.preventDefault();$('replay').click();});
-  paint();soundIcon();start(data.level);
+  prepareAnimals();paint();soundIcon();start(data.level);
   let lastBounds;
   new ResizeObserver(()=>{
     const bounds=[innerWidth,innerHeight,$('game').clientHeight].join('/');
