@@ -167,7 +167,7 @@ dialog .bubble svg{height:24px;width:24px}
 }
 @media(max-height:540px) and (orientation:landscape){
  :root{--btn:clamp(36px,10vmin,48px);--line:2.4px;--gap:2.4vmin}
- #game{padding:2vmin max(env(safe-area-inset-right),2.8vmin) 4vmin max(env(safe-area-inset-left),2.8vmin);grid-template-rows:1fr;grid-template-columns:auto minmax(0,1fr) auto;gap:3vmin}
+ #game{padding:2vmin max(env(safe-area-inset-right),2.8vmin) 4vmin max(env(safe-area-inset-left),2.8vmin);grid-template-rows:minmax(0,1fr);grid-template-columns:auto minmax(0,1fr) auto;gap:3vmin}
  header,footer{flex-direction:column;justify-content:center;gap:4.2vmin;height:100%;padding:0}
  header{width:21vmin}
  h1{position:static;transform:none;width:100%}
@@ -185,6 +185,57 @@ dialog .bubble svg{height:24px;width:24px}
  .how{margin:12px 0}
  dialog{padding:20px}
  .awards{display:none}
+}
+#joystick,.stickTip{display:none}
+#joystick{
+ position:relative;flex:none;isolation:isolate;touch-action:none;
+ width:var(--pad);height:var(--pad);border-radius:50%;cursor:grab;
+ background:#eeeaff;border:var(--line) solid var(--ink);
+ box-shadow:inset 0 0 0 calc(var(--pad)*.036) white,inset 0 calc(var(--pad)*.07) 0 #d9d1ff,0 var(--rim) 0 calc(-1 * var(--line)) var(--depth),0 var(--rim) var(--ink),0 calc(1.9 * var(--rim)) #584aa327;
+}
+#joystick button{
+ position:absolute;top:0;left:33%;width:34%;height:34%;border-radius:40%;
+ transform-origin:50% 147.06%;cursor:inherit;touch-action:none;
+}
+#joystick button:after{
+ content:"";width:31%;height:31%;position:absolute;top:25%;left:34.5%;
+ border-top:var(--line) solid currentColor;border-left:var(--line) solid currentColor;
+ box-sizing:border-box;border-radius:12%;transform:rotate(45deg);
+}
+#joystick [data-dir=ArrowRight]{transform:rotate(90deg)}
+#joystick [data-dir=ArrowDown]{transform:rotate(180deg)}
+#joystick [data-dir=ArrowLeft]{transform:rotate(270deg)}
+#joystick .pushed{color:#7141dd}
+#knob{
+ position:absolute;inset:27%;border-radius:50%;pointer-events:none;
+ background:linear-gradient(#b792ff,#9162f7);border:var(--line) solid var(--ink);
+ box-shadow:inset 0 calc(var(--pad)*.037) #d7c3ff,inset 0 calc(var(--pad)*-.043) #7740dc,0 calc(var(--pad)*.027) var(--ink),0 calc(var(--pad)*.051) #49347740;
+ transition:transform .14s cubic-bezier(.18,1.5,.37,1);
+}
+#knob:after{content:"";position:absolute;width:21%;height:12%;top:16%;left:19%;border-radius:100%;background:#fff9;transform:rotate(-32deg)}
+#joystick.held{cursor:grabbing}
+#joystick.held #knob{transition:none}
+@media (any-pointer:coarse),(max-width:1024px),(max-height:540px) and (orientation:landscape),(max-width:1200px) and (orientation:portrait){
+ footer{--pad:clamp(116px,16vmin,152px);width:100%;min-height:var(--pad);position:relative;padding:0 calc(var(--pad) + 3vw) 0 0}
+ #joystick{display:block;position:absolute;right:1vmin;bottom:0}
+ .stickTip{display:inline}
+ .r1,.r2{display:none}
+}
+@media(max-width:620px) and (orientation:portrait),(max-width:620px) and (min-height:541px){
+ #game{padding-top:max(1.6dvh,env(safe-area-inset-top));padding-bottom:max(3dvh,env(safe-area-inset-bottom));gap:clamp(13px,1.8dvh,20px)}
+ header{height:clamp(49px,7dvh,76px)}
+ footer{--pad:clamp(100px,min(33vw,15dvh),148px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;gap:9px 3vw;justify-items:center;padding:0 1.3vw}
+ #joystick{position:relative;right:auto;grid-column:2;grid-row:1/3}
+ .palette{grid-column:1;grid-row:1;gap:2.5vw;padding:0 2.6vw;min-height:clamp(42px,6dvh,54px)}
+ .swatch{height:min(7.6vw,35px);width:min(7.6vw,35px)}
+ #reset{grid-column:1;grid-row:2;min-height:clamp(42px,6dvh,54px);min-width:33vw;font-size:clamp(1rem,4.6vw,1.35rem)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ footer{--pad:clamp(94px,31vmin,150px);width:var(--pad);min-height:0;justify-content:flex-end;gap:clamp(12px,5vmin,24px);padding:0 0 1vmin}
+ #joystick{position:relative;right:auto}
+ #reset{order:-1}
+ .palette{flex-flow:row wrap;gap:calc(var(--pad)*.067);width:100%;padding:2vmin 1vmin;min-height:0;border-radius:6vmin}
+ .swatch{width:calc(var(--pad)*.23);height:calc(var(--pad)*.23)}
 }
 @media(max-width:440px){#scoreBox.lost:before{display:none}}
 @media(prefers-reduced-motion:reduce){#scoreBox.lost:before{display:none}*,*::before,*::after{transition:none!important;animation:none!important}}
