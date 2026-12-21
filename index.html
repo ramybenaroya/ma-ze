@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6ccff">
+<title>ma-ze · 50 playful mazes</title>
+<meta name="description" content="Trace a colorful trail with a little chick through 50 mazes. Can you reach the flag without going back?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffda36' stroke='%2325254b' stroke-width='3'/%3E%3Cpath d='M12 16v3m16-3v3' stroke='%2325254b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m14 23 6 6 6-6-6-3z' fill='%23ff8027' stroke='%2325254b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe769"/><stop offset=".8" stop-color="#ffcc29"/><stop offset="1" stop-color="#ffae27"/></linearGradient>
+  <linearGradient id="rose" x2="0" y2="1"><stop stop-color="#ffaccc"/><stop offset=".8" stop-color="#ff739e"/><stop offset="1" stop-color="#fd5897"/></linearGradient>
+  <symbol id="levelsIcon" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.6">
+   <rect x="3" y="3" width="10.5" height="10.5" rx="3" fill="#9165fa"/><rect x="18.5" y="3" width="10.5" height="10.5" rx="3" fill="#ff85ad"/><rect x="3" y="18.5" width="10.5" height="10.5" rx="3" fill="#57dbbd"/><rect x="18.5" y="18.5" width="10.5" height="10.5" rx="3" fill="#ffcf3b"/>
+  </symbol>
+  <symbol id="soundIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+   <path fill="#a68aff" d="M4.5 11.1h4l7-6q1.8-1.6 1.8 1.2v19.4q0 2.8-1.8 1.2l-7-6h-4q-1.8 0-1.8-1.8v-6.2q0-1.8 1.8-1.8Z"/>
+   <path d="M22 11q4 5 0 10M26 6q8 10 0 20"/>
+  </symbol>
+  <symbol id="muteIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+   <path fill="#c4b9eb" d="M4.5 11.1h4l7-6q1.8-1.6 1.8 1.2v19.4q0 2.8-1.8 1.2l-7-6h-4q-1.8 0-1.8-1.8v-6.2q0-1.8 1.8-1.8Z"/>
+   <path d="M22 12l7 8m0-8-7 8"/>
+  </symbol>
+  <symbol id="helpIcon" viewBox="0 0 32 32"><path d="M8.6 10.7C8.6 2 23.9 2 23.9 10.4c0 5.7-7.6 5.4-7.6 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="16.3" cy="27.1" r="2.95" fill="currentColor"/></symbol>
+  <symbol id="resetIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13A11.3 11.3 0 1 1 6.8 22.8M4 5.5V14h8.5"/></symbol>
+  <symbol id="closeIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 8l16 16M24 8 8 24"/></symbol>
+  <symbol id="star" viewBox="0 0 48 48">
+   <path d="M20.4 5.9Q24-.8 27.6 5.9L32 15l10 1.5q7 1.1 2 6.4l-7.3 7 1.8 10.2q1.2 6.8-5.1 3.5L24 38.7l-9.4 4.9q-6.3 3.3-5.1-3.5l1.8-10.2-7.3-7q-5-5.3 2-6.4L16 15Z" fill="url(#gold)" stroke="#29264b" stroke-width="3.25" stroke-linejoin="round"/>
+   <path d="M11 20l7-1.1L23 9" stroke="#fff7af" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 42 52"><path d="M21 2Q24 23 40 26 24 29 21 50 18 29 2 26 18 23 21 2Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="chick" viewBox="0 0 100 100">
+   <g stroke="#29233f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 78q-16 9-6 15 9 6 17-6M71 78q16 9 6 15-9 6-17-6" stroke-width="4" fill="#ff922b"/>
+    <path d="M41 18C29 2 46-3 52 13 66-2 79 10 63 20 83 26 91 44 91 58 92 81 74 90 50 90 20 90 8 78 9 57 10 38 20 24 41 18Z" fill="url(#gold)" stroke-width="5.2"/>
+    <path d="M16 56q6-10 9 3 1 11-13 11-12 0-5-12l5-6M85 54q-6-8-9 5 0 11 13 11 12 0 4-12l-5-6" fill="#ffdb40" stroke-width="4.2"/>
+    <path d="M35 30Q25 34 22 43" stroke="#fff4a6" stroke-width="6.3" fill="none"/>
+    <path d="M34 47v6m32-6v6" stroke-width="7.2"/>
+    <path d="M43 57q7-6 14 0c4 4-4 9-7 9s-11-5-7-9Z" stroke-width="3" fill="#ff8c23"/>
+   </g>
+   <g fill="#ff9175"><ellipse cx="30" cy="61" rx="6" ry="3.8"/><ellipse cx="70" cy="61" rx="6" ry="3.8"/></g>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 100 100">
+   <ellipse cx="46" cy="88" rx="32" ry="8" fill="#e8e4fd"/>
+   <g stroke="#29264b" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+    <path d="M27 87V12" stroke-width="8"/><circle cx="27" cy="12" r="6.6" fill="#ffcf31" stroke-width="4.5"/>
+    <path d="M29 18C51 5 65 33 90 17L85 62C61 77 52 48 29 61Z" fill="#ff5274"/>
+    
+   </g>
+   <path d="M31 20Q38 16 49 20V32Q40 29 31 32ZM49 32Q59 35 67 37L66 50Q58 48 49 45ZM67 25Q78 27 87 22L86 34Q77 39 67 37ZM31 45Q39 42 49 45L48 56Q39 54 31 57ZM66 50Q74 53 84 48L83 60Q76 65 65 62Z" fill="white"/>
+  </symbol>
+  <symbol id="tick" viewBox="0 0 30 30"><path d="m7 15 5 5 11-11" stroke="white" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+<div class="scenery" aria-hidden="true">
+  <svg class="deco d1" viewBox="0 0 76 76"><use href="#star" x="2" y="2" width="60" height="60"/><use href="#spark" x="52" y="48" width="17" height="24" color="white"/></svg>
+  <svg class="deco d2" viewBox="0 0 82 56"><path d="M6 12Q8 43 24 27T44 32T61 36T76 42" fill="none" stroke="#9274ed" stroke-width="10" stroke-linecap="round"/></svg>
+  <svg class="deco d3" viewBox="0 0 80 88"><path d="M16 58 36 12Q40 2 48 11L72 50Q78 59 67 61L23 67Q12 68 16 58Z" fill="#ff8fb6" stroke="#53458b" stroke-width="5.5" stroke-linejoin="round"/><path d="M28 50 40 24" fill="none" stroke="#ffd6e8" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="deco d4" viewBox="0 0 90 90"><path d="M14 21 36 8Q39 7 40 11L43 35 62 26Q66 24 66 29L60 78 41 50 21 60Z" fill="#ffdc47" stroke="#514486" stroke-width="5.5" stroke-linejoin="round"/></svg>
+  <svg class="deco d5" viewBox="0 0 70 75"><use href="#spark" x="4" y="3" width="44" height="58" color="white"/><use href="#spark" x="46" y="46" width="19" height="24" color="white"/></svg>
+  <svg class="deco d6" viewBox="0 0 96 70"><path d="M7 41C15-5 56 3 45 35S4 63 43 46Q73 32 89 55" fill="none" stroke="#9274ed" stroke-width="9" stroke-linecap="round"/></svg>
+  <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="ring r4"></i>
+</div>
+<main id="game">
+ <header>
+   <button id="levels" class="bubble"><svg><use href="#levelsIcon"/></svg><span>Levels</span></button>
+   <h1 aria-label="ma-ze">
+    <svg viewBox="-9 -4 356 108" role="img" aria-label="ma-ze" class="logo">
+     <defs>
+      <g id="word" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+       <path fill="url(#gold)" transform="rotate(-6 49 49)" d="M5 75V32Q5 20 16 20 25 20 26 28C32 16 52 15 58 28 71 11 95 17 95 44V72Q95 84 83.5 84T72 72V47C72 37 62 37 62 47V72Q62 84 50.5 84T39 72V47C39 37 28 37 28 47V75Q28 86 16.5 86T5 75Z"/>
+       <path fill="url(#gold)" transform="translate(5) rotate(5 126 50)" d="M137 22C125 8 96 18 96 48 96 76 123 88 137 73 141 84 159 81 159 69V27C159 14 141 12 137 22ZM128 37a10.2 11.8 0 1 0 .1 0Z"/>
+       <path fill="white" transform="translate(10) rotate(-7 175 49)" d="M173 39H184Q194 39 194 49T184 59H173Q163 59 163 49T173 39Z"/>
+       <path fill="url(#rose)" transform="translate(13) rotate(-4 224 48)" d="M207 18H242C253 18 258 28 251 37L231 60H244C258 60 258 81 244 81H206C195 81 191 71 198 62L219 39H207C193 39 193 18 207 18Z"/>
+       <path fill="url(#rose)" transform="translate(21) rotate(8 281 50)" d="M277 58C281 66 291 65 298 60 309 54 317 68 307 76 294 87 254 89 254 50 254 7 314 7 314 48Q314 58 305 58ZM276 43H294C293 32 277 32 276 43Z"/>
+      </g>
+     </defs>
+     <use href="#word" transform="translate(0 3)" stroke="#fff" stroke-width="17"/>
+     <path d="M21 44H88V73H21ZM120 34H147V66H120Z" fill="#29264b"/>
+     <use href="#word" transform="translate(0 5)" stroke="#29264b" stroke-width="9"/>
+     <use href="#word" stroke="#29264b" stroke-width="8"/>
+     <use href="#word"/>
+     <path d="M9 44 9 38Q9 30 15 30M41 29Q45 26 50 27M73 23Q78 22 82 25M111 34Q114 25 124 23M153 25l4 1M185 46l8-1M218 27l16-1M293 27Q301 20 312 24" fill="none" stroke="white" opacity=".78" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+   </h1>
+   <div class="settings"><button class="bubble circle" id="sound" aria-label="Mute sound" aria-pressed="true" title="Mute sound"><svg><use href="#soundIcon"/></svg></button>
+   <button class="bubble circle" id="help" aria-label="How to play" title="How to play"><svg><use href="#helpIcon"/></svg></button></div>
+ </header>
+ <section class="board" aria-label="Maze game">
+  <div class="stats">
+   <div class="level">Level <span id="number">1</span><span class="total"> / 50</span></div>
+   <div id="scoreBox"><svg><use href="#star"/></svg><span id="score">1,000</span> <span class="pts">pts</span></div>
+  </div>
+  <div class="play">
+   <svg id="maze" role="application" tabindex="0" aria-label="Drag the chick to the flag, or use the arrow keys." preserveAspectRatio="xMidYMid meet">
+    <g id="world">
+     <g id="trail"></g>
+     <path id="walls" fill="none" stroke="#2c294c" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="entry"><g class="arrow"><path d="M-.34-.11H-.12V-.26Q-.12-.34-.05-.28L.23-.05Q.29 0 .23 .05L-.05 .28Q-.12 .34-.12 .26V.11H-.34Z" fill="#46e799" stroke="#252846" stroke-width=".062" stroke-linejoin="round"/></g></g>
+    <g id="goal"><use href="#flag" width=".91" height=".91" x="-.455" y="-.455"/></g>
+    <g id="exit"><path d="M-.34-.11H-.12V-.26Q-.12-.34-.05-.28L.23-.05Q.29 0 .23 .05L-.05 .28Q-.12 .34-.12 .26V.11H-.34Z" fill="#ff6989" stroke="#252846" stroke-width=".062" stroke-linejoin="round"/></g>
+    <g id="player"><g id="bird"><use href="#chick" width=".89" height=".89" x="-.445" y="-.445"/></g></g>
+   </svg>
+  </div>
+ </section>
+ <footer>
+  <div class="palette" role="group" aria-label="Trail color"></div>
+  <button id="reset" class="bubble yellow"><svg><use href="#resetIcon"/></svg>Reset</button>
+ </footer>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="picker" aria-labelledby="pickTitle">
+ <button class="close" aria-label="Close"><svg><use href="#closeIcon"/></svg></button>
+ <h2 id="pickTitle">Pick a level</h2>
+ <p id="progress"></p>
+ <div id="choices"></div>
+</dialog>
+<dialog id="instructions" aria-labelledby="howTitle">
+ <button class="close" aria-label="Close"><svg><use href="#closeIcon"/></svg></button>
+ <h2 id="howTitle">How to play</h2>
+ <div class="how"><svg><use href="#chick"/></svg><div><b>Drag the chick to the flag.</b> Lift your finger to pause. Touch the chick again to keep going.</div></div>
+ <div class="how"><svg><use href="#resetIcon"/></svg><div><b>Trace back to erase.</b> Each step back costs 10 points, down to 100. Reset starts a fresh try.</div></div>
+ <div class="how"><svg><use href="#star"/></svg><div><b>Get all 1,000 points</b> by reaching the flag without going back. Take your time!</div></div>
+ <p class="keyNote">You can also use the arrow keys.</p>
+ <button class="bubble yellow closeAction">Got it!</button>
+</dialog>
+<dialog id="victory" aria-labelledby="winTitle">
+ <div class="awards"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+ <h2 id="winTitle">Perfect!</h2>
+ <p id="result"></p>
+ <div class="wonScore"></div>
+ <p id="best"></p>
+ <div class="winActions"><button class="bubble" id="replay"><svg><use href="#resetIcon"/></svg>Retry</button><button class="bubble yellow" id="next">Next level</button></div>
+ <button class="textButton" id="allLevels">All levels</button>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
