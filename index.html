@@ -7,7 +7,7 @@
 <title>ma-ze · 50 playful mazes</title>
 <meta name="description" content="Pick from 24 animals and trace a colorful trail through 50 mazes. Can you reach the flag without going back?">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffda36' stroke='%2325254b' stroke-width='3'/%3E%3Cpath d='M12 16v3m16-3v3' stroke='%2325254b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m14 23 6 6 6-6-6-3z' fill='%23ff8027' stroke='%2325254b' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="game.css?v=4">
+<link rel="stylesheet" href="game.css?v=5">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -102,6 +102,11 @@
  <section class="board" aria-label="Maze game">
   <div class="stats">
    <div class="level">Level <span id="number">1</span><span class="total"> / 50</span></div>
+   <button id="expand" aria-label="Enlarge maze" title="Enlarge maze" aria-controls="game">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+    </svg>
+   </button>
    <div id="scoreBox"><svg><use href="#star"/></svg><span id="score">1,000</span> <span class="pts">pts</span></div>
   </div>
   <div class="play">
@@ -120,6 +125,11 @@
  <footer>
   <div class="palette" role="group" aria-label="Trail color"></div>
   <button id="reset" class="bubble yellow"><svg><use href="#resetIcon"/></svg>Reset</button>
+  <button id="restore" class="bubble circle" aria-label="Restore controls" title="Restore controls" aria-controls="game">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/>
+   </svg>
+  </button>
   <div id="joystick" role="group" aria-label="Movement joystick">
    <button data-dir="ArrowUp" aria-label="Move up"></button>
    <button data-dir="ArrowRight" aria-label="Move right"></button>
@@ -156,7 +166,7 @@
  <div class="how"><svg><use data-avatar href="#chick"/></svg><div><b>Guide your animal to the flag.</b> <span class="stickTip">Push the joystick to move. Tap an arrow for one step or hold to keep going. </span>Or drag your animal and lift your finger to pause. Tap the animal at the top to switch anytime.</div></div>
  <div class="how"><svg><use href="#resetIcon"/></svg><div><b>Trace back to erase.</b> Each step back costs 10 points, down to 100. Reset starts a fresh try.</div></div>
  <div class="how"><svg><use href="#star"/></svg><div><b>Get all 1,000 points</b> by reaching the flag without going back. Take your time!</div></div>
- <p class="keyNote">You can also use the arrow keys.</p>
+ <p class="keyNote">For a bigger board, tap the expand icon between your level and score. You can also use the arrow keys to move.</p>
  <button class="bubble yellow closeAction">Got it!</button>
 </dialog>
 <dialog id="victory" aria-labelledby="winTitle">
@@ -172,6 +182,6 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="engine.js"></script>
 <script src="animals.js?v=1"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>

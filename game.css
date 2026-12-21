@@ -52,12 +52,19 @@ h1{margin:0;position:absolute;left:50%;transform:translateX(-50%);width:min(35vm
 .bubble:active,.levelButton:active{transform:translateY(calc(var(--rim)*.75));box-shadow:0 1px 0 var(--ink)}
 .board{
  --depth:#aca1ef;--rim:clamp(6px,1vmin,11px);
- position:relative;display:flex;flex-direction:column;overflow:hidden;
+ position:relative;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;
  border-radius:clamp(20px,3.7vmin,42px);
  width:100%;height:100%;min-width:0;min-height:0;
 }
 .stats{width:100%;flex-shrink:0;justify-content:space-between;padding:0 clamp(16px,3.3vmin,38px);height:clamp(48px,8.4vmin,98px);line-height:1;font-size:clamp(1.4rem,3.6vmin,2.5rem);font-weight:900;letter-spacing:-.03em}
 .total{color:#79729b;font-weight:750;font-size:.72em;letter-spacing:0}
+#expand{
+ display:grid;place-items:center;width:clamp(44px,6vmin,64px);height:100%;
+ border-radius:14px;outline-offset:-3px;
+}
+#expand svg{width:82%;padding:11%;border-radius:35%;background:#ede8ff;color:#503b99}
+@media(hover:hover){#expand:hover svg{background:#dcd2ff}}
+#expand:active svg{background:#d1c3ff;transform:scale(.93)}
 #scoreBox{position:relative;gap:.25em;font-variant-numeric:tabular-nums}
 #scoreBox svg{width:1.2em;height:1.2em;transform:rotate(-10deg)}
 .pts{font-size:.68em;letter-spacing:0;align-self:baseline;margin-top:.34em}
@@ -311,3 +318,35 @@ dialog .bubble svg{height:24px;width:24px}
 }
 @media(max-width:370px),(max-height:540px) and (max-width:650px){.pet{font-size:.75rem;letter-spacing:-.04em}}
 @media(max-height:540px) and (max-width:650px) and (orientation:landscape){#zoo{--columns:6}}
+
+@container (max-width:420px){
+ .stats{padding-inline:4cqw;font-size:6.2cqw}
+ #scoreBox.lost:before{display:none}
+}
+
+/* Keep the joystick and return button outside the playable area. */
+#restore,.immersive header,.immersive .stats,.immersive .palette,.immersive #reset,
+.immersive .deco,.immersive .ring{display:none}
+.immersive #game{
+ grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ gap:clamp(10px,1.8vmin,18px);
+ padding:max(1.5vmin,env(safe-area-inset-top)) max(1.5vmin,env(safe-area-inset-right))
+         max(3.2vmin,env(safe-area-inset-bottom)) max(1.5vmin,env(safe-area-inset-left));
+}
+.immersive .board{border-radius:clamp(12px,2.6vmin,26px);--rim:clamp(4px,.65vmin,7px)}
+.immersive .play{margin:0}
+.immersive footer{
+ --pad:clamp(100px,min(34vw,15dvh),152px);
+ display:flex;flex-direction:row;justify-content:space-between;
+ width:100%;height:var(--pad);min-height:0;padding:0 2.5vmin;
+}
+.immersive #restore{display:flex;--btn:clamp(46px,6vmin,62px)}
+.immersive #restore svg{width:60%;height:auto}
+.immersive #joystick{display:block;position:relative;right:auto;bottom:auto}
+@media(orientation:landscape){
+ .immersive #game{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) auto}
+ .immersive footer{
+  --pad:clamp(94px,min(16vw,31dvh),152px);
+  flex-direction:column;width:var(--pad);height:100%;padding:1.5vmin 0 0;margin-right:1.5vmin;
+ }
+}

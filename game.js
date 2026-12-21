@@ -120,23 +120,30 @@
     return segments.map(([x,y,u,v])=>'M'+x+' '+y+'L'+u+' '+v).join('');
   }
   function layout(){
-    const styles=getComputedStyle($('game')), sides=matchMedia('(max-height:540px) and (orientation:landscape)').matches;
-    const row=styles.gridTemplateRows.split(' ').map(parseFloat);
-    const col=styles.gridTemplateColumns.split(' ').map(parseFloat);
-    const maxH=sides?row[0]:row[1],maxW=sides?col[1]:$('game').clientWidth-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight);
+    const styles=getComputedStyle($('game'));
+    const expanded=document.body.classList.contains('immersive');
+    // The board follows the header when visible, and occupies the first track otherwise.
+    const track=template=>{
+      const sizes=template.split(' ');
+      return parseFloat(sizes[sizes.length===3?1:0]);
+    };
+    const maxH=track(styles.gridTemplateRows),maxW=track(styles.gridTemplateColumns);
     const frame=getComputedStyle(board), line=parseFloat(frame.borderLeftWidth)*2;
     const header=document.querySelector('.stats').getBoundingClientRect().height;
     const extra=header+parseFloat(getComputedStyle(document.querySelector('.play')).marginBottom)+line;
     const spaceX=maxW-line,spaceY=maxH-extra;
-    const span=maze.w+1.82, height=maze.h+.74;
+    const inset=expanded ? .20 : .37;
+    const span=maze.w+1.82, height=maze.h+inset*2;
     const wide=Math.min(spaceX/span,spaceY/height),tall=Math.min(spaceX/height,spaceY/span);
     portrait=tall>wide;
-    unit=Math.max(1,Math.min(88,Math.max(wide,tall)));
+    unit=Math.max(1,wide,tall);
+    if(!expanded)unit=Math.min(88,unit);
     const ww=portrait?height:span,hh=portrait?span:height;
-    const boardW=Math.min(maxW,Math.max(Math.min(maxW,290),ww*unit+line));
+    const boardW=Math.min(maxW,Math.max(expanded?0:290,ww*unit+line));
     board.style.width=boardW+'px';
     board.style.height=(hh*unit+extra)+'px';
-    field.setAttribute('viewBox',(portrait?'-.37 -.91 ':'-.91 -.37 ')+ww+' '+hh);
+    const [left,top]=portrait?[-inset,-.91]:[-.91,-inset];
+    field.setAttribute('viewBox',[left,top,ww,hh].join(' '));
     $('world').setAttribute('transform',portrait?'matrix(0 1 1 0 0 0)':'');
     $('walls').setAttribute('stroke-width',Math.max(.102,Math.min(.14,2.4/unit)));
     const s=maze.cells[0],f=maze.cells[maze.last];
@@ -351,8 +358,20 @@
       wake();step(e.target.dataset.dir);
     }
   });
+  function setImmersive(expanded){
+    stopInput();
+    document.body.classList.toggle('immersive',expanded);
+    layout();
+    $(expanded?'restore':'expand').focus({preventScroll:true});
+  }
+  $('expand').onclick=()=>setImmersive(true);
+  $('restore').onclick=()=>setImmersive(false);
   window.addEventListener('keydown',e=>{
-    if(e.metaKey||e.altKey||e.ctrlKey||grip||drag||run.won||document.querySelector('dialog[open]')||!Object.hasOwn(keys,e.key))return;
+    if(e.metaKey||e.altKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
+    if(e.key==='Escape'&&document.body.classList.contains('immersive')){
+      e.preventDefault();setImmersive(false);return;
+    }
+    if(grip||drag||run.won||!Object.hasOwn(keys,e.key))return;
     e.preventDefault();wake();step(e.key);
   });
   $('reset').onclick=()=>{
